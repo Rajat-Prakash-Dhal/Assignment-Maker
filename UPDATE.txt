@@ -1,0 +1,12 @@
+Assignment-Maker v0.2.1 — Document Formatting Update
+Requires a working v0.2.0 installation.
+Stop the development server (Ctrl+C). Export your workspace backup before updating.
+In Terminal, from the existing Assignment-Maker directory:
+  unzip -o ~/Downloads/Assignment-Maker-v0.2.1-update.zip
+  npm test
+  npm run build
+  npm start
+
+Do not replace the entire src or tests folders using Finder. This archive contains only changed/new files.
+Use the same browser and server address/port to retain browser-local workspace access.
+See README.md and TESTING.md for scope and limitations.

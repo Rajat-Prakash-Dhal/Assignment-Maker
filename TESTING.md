@@ -1,15 +1,6 @@
-# Verification record — v0.1.0
-
-## Passed in the build environment
-- `npm test`: 4/4 suites — cell addresses and CSV; arithmetic, range, conditional and lookup formula evaluation including cycle detection; numeric formatting; ZIP integrity and bounds.
-- Source syntax checks using `node --check`.
-- `npm run build`: copies application into a static dist directory.
-- `node tests/office-fixtures.mjs` and `python tests/verify_office.py`: generated DOCX, XLSX, PPTX; verified ZIP checksums and parsed each XML relationship and part. Independent readers opened the sample documents. XLSX formula and cached result, DOCX heading/body and PPTX title/object correspondence passed; checked the Morph extension and notes XML. The DOCX export fixture substitutes a minimal two-paragraph DOM, not a real browser DOM.
- 
-## Blocked / not verified
-- The included `tests/browser_smoke.py` was attempted; Chromium could not launch because its installed launcher pointed at a missing executable. No browser interaction or UI screenshot test is claimed as passing.
-- Real-world complex Office round trips, native PowerPoint transitions/animation and media playback, browser codec support, cross-browser layout, storage quota handling and interruption recovery need further testing.
-- Test with a low-memory machine before advertising performance. The app is intentionally dependency-free and the sheet grid virtualized, but no 4 GB RAM benchmark was obtained.
-
-## Recommended next test
-Run the included browser smoke test on a development machine with actual Chromium, then manually exercise typing, refresh recovery, checkpoints, native backup/restore, Office conversion, slide-show transitions and media, printing, and 4 GB device performance. Check all submitted files on the target Office reader.
+# Verification record — v0.2.1 document page and typography update
+- 8 unit tests cover existing formula/CSV/ZIP/grid and native sheet/slide behavior plus document geometry, border bounds and page-number formats.
+- Office sample export: independent python-docx, openpyxl and python-pptx read the generated files. DOCX assertions include asymmetric margins, header/footer edge distance, rich header font size/bold/italic, body font size, subscript, paragraph line spacing, default and first-page header, double page border (selected sides, width, offset), page-number format/start and real PAGE/NUMPAGES fields. The DOCX fixture uses a narrow test DOM adapter; it does not replace actual browser editing tests.
+- The optional browser smoke script includes edit header, exact-point-size selection, page-number insertion, custom margin, double border, page preview and DOCX verification. It requires a working local Chromium executable. If launch fails due to missing browser, no visual/browser behavior is claimed verified.
+- Preview pagination is a browser-measured approximation: oversized complex blocks are kept visible, with a warning that print pagination may differ. Check final exported documents in the intended Office reader.
+- Existing IndexedDB origin is unchanged. Back up native projects first, extract updates with terminal unzip (not Finder's Replace Folder), keep the same browser profile and URL/port.
