@@ -1,0 +1,8 @@
+{
+  "name": "assignment-maker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A student-focused browser office workspace",
+  "scripts": {"start":"node serve.mjs","dev":"node serve.mjs","test":"node --test tests/core.test.mjs","build":"node build.mjs"}
+}
